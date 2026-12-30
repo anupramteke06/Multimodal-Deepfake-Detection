@@ -1,3 +1,5 @@
+import platform
+import torch
 import asyncio
 import logging
 import subprocess
@@ -27,6 +29,24 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
+    # Workaround for PyTorch CPU LSTM compatibility
+    # on Linux ARM64 environments
+
+    if (
+        platform.system() == "Linux"
+        and platform.machine().lower() in (
+            "aarch64",
+            "arm64"
+        )
+        and not torch.cuda.is_available()
+    ):
+
+        torch.backends.mkldnn.enabled = False
+
+        print(
+            "MKLDNN disabled for ARM64 CPU compatibility."
+        )
 
     print("Loading deepfake detection model...")
 
