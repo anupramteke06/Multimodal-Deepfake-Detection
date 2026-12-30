@@ -1,0 +1,4 @@
+visual_target,audio_target,samples,correct,accuracy
+0,0,147,108,0.7346938775510204
+0,1,25,24,0.96
+1,0,98,75,0.7653061224489796
