@@ -31,10 +31,10 @@ METADATA_PATH = Path("data/raw/pilot_metadata.csv")
 
 # ================= FACE DETECTOR =================
 
-def create_face_detector():
+def create_face_detector(model_path=MODEL_PATH):
 
     return cv2.FaceDetectorYN.create(
-        MODEL_PATH,
+        str(model_path),
         "",
         (320, 320),
         score_threshold=0.7,
