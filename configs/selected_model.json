@@ -1,0 +1,22 @@
+{
+    "architecture": "resnet18_frozen",
+    "checkpoint": "checkpoints/transfer_best_model.pth",
+    "checkpoint_epoch": 10,
+    "decision_rule": "modality_or",
+    "thresholds": {
+        "visual": 0.32065558433532715,
+        "audio": 0.1233723908662796,
+        "overall": 0.348704069852829
+    },
+    "validation_metrics": {
+        "accuracy": 0.7450980392156863,
+        "balanced_accuracy": 0.757789039039039,
+        "precision": 0.6597222222222222,
+        "recall": 0.8558558558558559,
+        "f1": 0.7450980392156863
+    },
+    "selection_metric": "balanced_accuracy",
+    "tie_breaker": "f1",
+    "dataset": "source_disjoint",
+    "validation_samples": 255
+}
