@@ -1,0 +1,37 @@
+# Python environment
+.venv/
+venv/
+
+# Dataset files
+data/
+
+# Model checkpoints
+checkpoints/
+*.pth
+*.pt
+*.onnx
+
+# Frontend - built separately
+frontend/
+
+# Git files
+.git/
+
+# Notebooks and reports
+notebooks/
+reports/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
